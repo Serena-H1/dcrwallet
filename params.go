@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013, 2014 The btcsuite developers
+ * Copyright (c) 2013-2015 The btcsuite developers
  *
  * Permission to use, copy, modify, and distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -16,44 +16,6 @@
 
 package main
 
-import (
-	"github.com/btcsuite/btcd/chaincfg"
-)
+import "github.com/btcsuite/btcwallet/netparams"
 
-var activeNet = &testNet3Params
-
-// params is used to group parameters for various networks such as the main
-// network and test networks.
-type params struct {
-	*chaincfg.Params
-	connect  string
-	btcdPort string
-	svrPort  string
-}
-
-// mainNetParams contains parameters specific running btcwallet and
-// btcd on the main network (wire.MainNet).
-var mainNetParams = params{
-	Params:   &chaincfg.MainNetParams,
-	connect:  "localhost:8334",
-	btcdPort: "8334",
-	svrPort:  "8332",
-}
-
-// testNet3Params contains parameters specific running btcwallet and
-// btcd on the test network (version 3) (wire.TestNet3).
-var testNet3Params = params{
-	Params:   &chaincfg.TestNet3Params,
-	connect:  "localhost:18334",
-	btcdPort: "18334",
-	svrPort:  "18332",
-}
-
-// simNetParams contains parameters specific to the simulation test network
-// (wire.SimNet).
-var simNetParams = params{
-	Params:   &chaincfg.SimNetParams,
-	connect:  "localhost:18556",
-	btcdPort: "18556",
-	svrPort:  "18554",
-}
+var activeNet = &netparams.TestNet3Params
