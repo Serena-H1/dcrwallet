@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013, 2014 The btcsuite developers
+ * Copyright (c) 2013-2015 The btcsuite developers
  * Copyright (c) 2015 The Decred developers
  *
  * Permission to use, copy, modify, and distribute this software for any
@@ -17,44 +17,6 @@
 
 package main
 
-import (
-	"github.com/decred/dcrd/chaincfg"
-)
+import "github.com/decred/dcrwallet/netparams"
 
-var activeNet = &testNetParams
-
-// params is used to group parameters for various networks such as the main
-// network and test networks.
-type params struct {
-	*chaincfg.Params
-	connect  string
-	dcrdPort string
-	svrPort  string
-}
-
-// mainNetParams contains parameters specific running dcrwallet and
-// dcrd on the main network (wire.MainNet).
-var mainNetParams = params{
-	Params:   &chaincfg.MainNetParams,
-	connect:  "localhost:9109",
-	dcrdPort: "9109",
-	svrPort:  "9110",
-}
-
-// testNetParams contains parameters specific running dcrwallet and
-// dcrd on the test network (version 0) (wire.TestNet).
-var testNetParams = params{
-	Params:   &chaincfg.TestNetParams,
-	connect:  "localhost:19109",
-	dcrdPort: "19109",
-	svrPort:  "19110",
-}
-
-// simNetParams contains parameters specific to the simulation test network
-// (wire.SimNet).
-var simNetParams = params{
-	Params:   &chaincfg.SimNetParams,
-	connect:  "localhost:19556",
-	dcrdPort: "19556",
-	svrPort:  "19557",
-}
+var activeNet = &netparams.TestNetParams
